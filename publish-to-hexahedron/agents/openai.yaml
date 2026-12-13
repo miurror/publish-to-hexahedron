@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub から Hexahedron へ"
+  short_description: "原稿と再現資料を GitHub で公開し、Hexahedron の日本語紹介を準備する"
+  default_prompt: "$publish-to-hexahedron で、この原稿の GitHub 公開案と Hexahedron の紹介案をまとめてください。"

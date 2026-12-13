@@ -1,0 +1,22 @@
+{
+  "format": "hexahedron-draft/1",
+  "source": {
+    "url": "https://github.com/example/papers/blob/0123456789abcdef0123456789abcdef01234567/lattice-walks/walks.pdf",
+    "materials_url": "https://github.com/example/papers/tree/0123456789abcdef0123456789abcdef01234567/lattice-walks"
+  },
+  "target": { "operation": "create_work" },
+  "bibliography": {
+    "original_title": "正方格子上の自己回避ウォークの列挙",
+    "language": "ja",
+    "kind": "research",
+    "in_progress": true,
+    "credits": ["青木"]
+  },
+  "introduction": {
+    "title_ja": "正方格子上の自己回避ウォークの数え上げ",
+    "abstract_ja": "正方格子の原点から出発し、同じ頂点を二度通らない経路を長さ8まで列挙した。長さごとに経路の個数を示す。",
+    "subjects": ["math.CO"],
+    "role": "contributor",
+    "signature": "青木"
+  }
+}

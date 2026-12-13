@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hexahedron 投稿の下書き v1",
+  "description": "編集用の候補のみを運ぶ。公開の要求、認証情報、本人の同意、受付記録は含めない。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "introduction"],
+  "properties": {
+    "format": { "const": "hexahedron-draft/1" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github[.]com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/blob/[0-9a-f]{40}/[^?#\\s]+$"
+        },
+        "materials_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github[.]com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/tree/[0-9a-f]{40}/[^?#\\s]+$"
+        },
+        "locator": { "$ref": "#/$defs/text" }
+      }
+    },
+    "target": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["operation"],
+          "properties": { "operation": { "const": "create_work" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["operation", "work_id"],
+          "properties": {
+            "operation": { "const": "create_version" },
+            "work_id": {
+              "type": "string",
+              "pattern": "^hexahedron:[0-9]{2}(0[1-9]|1[0-2])[.](?!00000$)([0-9]{5}|[1-9][0-9]{5,})$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["operation", "version_id"],
+          "properties": {
+            "operation": { "const": "add_introduction" },
+            "version_id": {
+              "type": "string",
+              "pattern": "^hexahedron:[0-9]{2}(0[1-9]|1[0-2])[.](?!00000v)([0-9]{5}|[1-9][0-9]{5,})v[1-9][0-9]*$"
+            }
+          }
+        }
+      ]
+    },
+    "bibliography": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "original_title": { "$ref": "#/$defs/text" },
+        "language": { "type": "string", "pattern": "^[A-Za-z]{1,8}(-[A-Za-z0-9]{1,8})*$", "maxLength": 255 },
+        "kind": { "enum": ["research", "expository"] },
+        "in_progress": { "type": "boolean" },
+        "credits": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "doi_candidate": { "$ref": "#/$defs/text" }
+      }
+    },
+    "introduction": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "title_ja": { "$ref": "#/$defs/text" },
+        "abstract_ja": { "$ref": "#/$defs/text", "maxLength": 2000 },
+        "subjects": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+        "role": { "enum": ["contributor", "introducer"] },
+        "signature": { "$ref": "#/$defs/text" },
+        "scope": { "enum": ["full_text", "abstract_only"] }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": { "enum": ["human", "mixed", "ai", "unknown"] },
+        "human_understanding": { "enum": ["all", "partial", "none", "unknown"] },
+        "evidence_url": { "type": "string", "format": "uri", "pattern": "^https?://[^/\\s@?#]+(/[^\\s]*)?$" }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" }
+  }
+}
